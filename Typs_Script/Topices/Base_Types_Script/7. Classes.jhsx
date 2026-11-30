@@ -1,0 +1,59 @@
+7. Classes
+class User{
+
+    name:string;
+
+    constructor(name:string){
+
+        this.name=name;
+    }
+
+    greet(){
+
+        console.log(this.name);
+    }
+}
+
+Create object
+
+const u=new User("Jugal");
+
+u.greet();
+
+Access Modifiers
+
+class User{
+
+    public name:string;
+
+    private password:string;
+
+    protected age:number;
+
+    constructor(name:string,password:string,age:number){
+
+        this.name=name;
+
+        this.password=password;
+
+        this.age=age;
+    }
+}
+
+Inheritance
+
+class Animal{
+
+    speak(){
+
+        console.log("Animal");
+    }
+}
+
+class Dog extends Animal{
+
+    bark(){
+
+        console.log("Woof");
+    }
+}

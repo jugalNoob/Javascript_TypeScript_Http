@@ -1,0 +1,81 @@
+Yes. For const function expression, your diagram should show TDZ (Temporal Dead Zone) during Memory Phase.
+
+Example:
+
+const test = () => {
+   console.log("jugal");
+};
+
+test();
+Memory Phase (Creation Phase)
+
+JavaScript creates memory for test, but does not initialize it.
+
+Global Execution Context
+
+test ---> <uninitialized>   (TDZ)
+
+Heap Memory:
+
+Nothing yet
+
+The arrow function object is not assigned to test during memory phase.
+
+Code Phase (Execution Phase)
+
+When this line executes:
+
+const test = () => {
+   console.log("jugal");
+};
+
+JavaScript:
+
+Step 1
+
+Creates function object in Heap
+
+Heap Memory
+
+0x100
+() => {
+   console.log("jugal");
+}
+Step 2
+
+Stores reference in variable
+
+Global Memory
+
+test ---> 0x100
+
+Now test() works.
+
+Your Diagram
+
+For const test = () => {}
+
+Memory Phase
+Memory Phase
+
+test ---> <uninitialized> (TDZ)
+Heap
+Empty
+Code Phase
+Heap
+
+0x100
+() => {
+   console.log("jugal");
+}
+
+Memory
+
+test ---> 0x100
+Interview Answer
+
+Q: What happens in memory phase for const function?
+
+Answer:
+
+For const test = () => {}, JavaScript allocates memory for test but keeps it in the Temporal Dead Zone (TDZ). During the memory phase, it is not initialized and cannot be accessed. During the execution phase, the function object is created in heap memory, an address is generated (for example 0x100), and test stores a reference to that address.

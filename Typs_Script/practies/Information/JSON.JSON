@@ -1,0 +1,38 @@
+Recommended tsconfig.json
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true
+  }
+}
+Add npm scripts
+
+In package.json:
+
+{
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js"
+  }
+}
+
+Now you can use:
+
+npm run dev
+
+→ Development mode (auto-reload)
+
+npm run build
+
+→ Compile TypeScript to JavaScript
+
+npm start
+
+→ Run the compiled JavaScript

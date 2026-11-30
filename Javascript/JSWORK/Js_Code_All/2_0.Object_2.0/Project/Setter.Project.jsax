@@ -1,0 +1,29 @@
+Real-world Example
+let account = {
+
+  _balance: 1000,
+
+  get balance() {
+    return this._balance
+  },
+
+  set balance(value) {
+
+    if(value < 0){
+      console.log('Invalid balance')
+      return
+    }
+
+    this._balance = value
+  }
+}
+
+Getter:
+
+console.log(account.balance);
+
+Setter:
+
+account.balance = 500;
+
+This is why getters and setters are useful: they let you control how values are read and written while still using simple property syntax.

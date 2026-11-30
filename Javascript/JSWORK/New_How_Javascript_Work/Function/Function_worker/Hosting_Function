@@ -1,0 +1,100 @@
+Your function declaration diagram is basically correct.
+
+For this code:
+
+test();
+
+function test() {
+    console.log("xxxx");
+}
+Memory Phase (Creation Phase)
+
+Function declarations are fully hoisted.
+
+Global Execution Context
+┌─────────────────────────┐
+│ test ---> function(){}  │
+└─────────────────────────┘
+
+The entire function body is stored in memory.
+
+Code Phase (Execution Phase)
+
+JavaScript executes line by line.
+
+1. test()
+   ↓
+2. Create Function Execution Context
+   ↓
+3. console.log("xxxx")
+   ↓
+4. Output: xxxx
+
+ASCII Diagram
+
+
+CODE
+--------------------------------
+
+test();
+
+function test() {
+    console.log("xxxx");
+}
+
+
+MEMORY PHASE
+--------------------------------
+
+Global Execution Context
+
+┌────────────────────────────┐
+│ test ---> function(){}     │
+└────────────────────────────┘
+
+
+CODE PHASE
+--------------------------------
+
+test()
+  │
+  ▼
+
+Function Execution Context
+
+┌────────────────────────────┐
+│ console.log("xxxx")        │
+└────────────────────────────┘
+
+Output:
+xxxx
+Difference from const
+test();
+
+const test = () => {
+    console.log("xxxx");
+};
+
+Memory Phase:
+
+Global Execution Context
+
+┌────────────────────────────┐
+│ test ---> <uninitialized>  │
+└────────────────────────────┘
+
+Code Phase:
+
+test(); ❌
+
+ReferenceError:
+Cannot access 'test' before initialization
+Interview One-Line Answer
+function declaration:
+    Memory Phase → whole function stored
+
+const arrow function:
+    Memory Phase → variable exists but is uninitialized (TDZ)
+
+Therefore function declarations can be called before definition,
+but const arrow functions cannot.
